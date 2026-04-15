@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Macro Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Macro Tracker</h1>
+      <div class="date-nav">
+        <button id="prev-day" aria-label="Previous day">&#8249;</button>
+        <span id="current-date"></span>
+        <button id="next-day" aria-label="Next day">&#8250;</button>
+      </div>
+    </header>
+
+    <!-- Daily Summary -->
+    <section class="summary-card">
+      <div class="macro-grid">
+        <div class="macro-item calories">
+          <span class="macro-label">Calories</span>
+          <span class="macro-value"><span id="total-calories">0</span> / <span id="goal-calories">2000</span></span>
+          <div class="progress-bar"><div class="progress-fill" id="bar-calories"></div></div>
+        </div>
+        <div class="macro-item protein">
+          <span class="macro-label">Protein</span>
+          <span class="macro-value"><span id="total-protein">0</span>g / <span id="goal-protein">150</span>g</span>
+          <div class="progress-bar"><div class="progress-fill" id="bar-protein"></div></div>
+        </div>
+        <div class="macro-item carbs">
+          <span class="macro-label">Carbs</span>
+          <span class="macro-value"><span id="total-carbs">0</span>g / <span id="goal-carbs">200</span>g</span>
+          <div class="progress-bar"><div class="progress-fill" id="bar-carbs"></div></div>
+        </div>
+        <div class="macro-item fat">
+          <span class="macro-label">Fat</span>
+          <span class="macro-value"><span id="total-fat">0</span>g / <span id="goal-fat">65</span>g</span>
+          <div class="progress-bar"><div class="progress-fill" id="bar-fat"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Add Food Form -->
+    <section class="add-food-card">
+      <h2>Add Food</h2>
+      <form id="food-form">
+        <div class="form-row">
+          <div class="field full-width">
+            <label for="food-name">Food name</label>
+            <input type="text" id="food-name" placeholder="e.g. Chicken breast" required />
+          </div>
+        </div>
+        <div class="form-row four-col">
+          <div class="field">
+            <label for="food-calories">Calories</label>
+            <input type="number" id="food-calories" placeholder="0" min="0" required />
+          </div>
+          <div class="field">
+            <label for="food-protein">Protein (g)</label>
+            <input type="number" id="food-protein" placeholder="0" min="0" step="0.1" />
+          </div>
+          <div class="field">
+            <label for="food-carbs">Carbs (g)</label>
+            <input type="number" id="food-carbs" placeholder="0" min="0" step="0.1" />
+          </div>
+          <div class="field">
+            <label for="food-fat">Fat (g)</label>
+            <input type="number" id="food-fat" placeholder="0" min="0" step="0.1" />
+          </div>
+        </div>
+        <button type="submit" class="btn-primary">Add Entry</button>
+      </form>
+    </section>
+
+    <!-- Food Log -->
+    <section class="log-card">
+      <h2>Food Log</h2>
+      <div id="food-list">
+        <p class="empty-state">No entries yet. Add your first meal above.</p>
+      </div>
+    </section>
+
+    <!-- Goals Modal Trigger -->
+    <button class="btn-goals" id="open-goals">Set Goals</button>
+  </div>
+
+  <!-- Goals Modal -->
+  <div class="modal-overlay" id="goals-modal" hidden>
+    <div class="modal">
+      <h2>Daily Goals</h2>
+      <form id="goals-form">
+        <div class="field">
+          <label for="g-calories">Calories</label>
+          <input type="number" id="g-calories" min="0" />
+        </div>
+        <div class="field">
+          <label for="g-protein">Protein (g)</label>
+          <input type="number" id="g-protein" min="0" step="0.1" />
+        </div>
+        <div class="field">
+          <label for="g-carbs">Carbs (g)</label>
+          <input type="number" id="g-carbs" min="0" step="0.1" />
+        </div>
+        <div class="field">
+          <label for="g-fat">Fat (g)</label>
+          <input type="number" id="g-fat" min="0" step="0.1" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="close-goals" class="btn-secondary">Cancel</button>
+          <button type="submit" class="btn-primary">Save Goals</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
